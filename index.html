@@ -1,103 +1,178 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Wedding films and cinematic video portfolio">
-<title>Edited By Mowin | Wedding & Cinematic Stories</title>
-<style>
-:root{--bg:#0b0b0b;--panel:#151515;--gold:#d7b77b;--text:#f6f1e8;--muted:#b5aea2;--line:#302c25}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,90%);margin:auto}
-header{position:absolute;z-index:3;top:0;width:100%;border-bottom:1px solid #ffffff20}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font:22px Georgia,serif;letter-spacing:2px}.brand b{color:var(--gold);font-weight:400}nav{display:flex;gap:25px;font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#eee}.nav a:hover{color:var(--gold)}
-.hero{min-height:680px;height:92vh;max-height:850px;display:flex;align-items:center;background:linear-gradient(90deg,#050505 0%,#050505df 42%,#05050530 100%),linear-gradient(0deg,#0b0b0b,transparent 35%),url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1900&q=85') center/cover}.hero-copy{padding-top:75px;max-width:680px}.eyebrow,.kicker{color:var(--gold);font-size:10px;letter-spacing:3px;text-transform:uppercase}.hero h1{font:clamp(48px,8vw,92px)/.98 Georgia,serif;font-weight:400;margin:23px 0}.hero h1 em{color:var(--gold);font-weight:400}.hero p,.intro{color:var(--muted);line-height:1.85;font-size:14px;max-width:560px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-block;padding:14px 21px;border:1px solid var(--gold);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}.btn.gold{background:var(--gold);color:#111}.btn:hover{filter:brightness(1.12)}
-section{padding:88px 0}.title{font:clamp(34px,5vw,55px)/1.1 Georgia,serif;font-weight:400;margin:14px 0}.goldtxt{color:var(--gold)}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.about-img{min-height:400px;background:url('https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1000&q=85') center/cover}
-.work{background:#111}.work-head{display:flex;justify-content:space-between;gap:25px;align-items:end;margin-bottom:30px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.project{background:var(--panel);border:1px solid var(--line)}.thumb{height:235px;background:#242424 center/cover;display:flex;align-items:center;justify-content:center}.thumb span{font-size:35px;text-shadow:0 2px 15px #000}.project-body{padding:19px}.project small{color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-size:9px}.project h3{font:23px Georgia,serif;font-weight:400;margin:9px 0}.project p{color:var(--muted);font-size:12px;line-height:1.6}.project a{color:var(--gold);font-size:11px}
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:32px}.service{background:var(--bg);padding:27px}.service strong{color:var(--gold);font:italic 20px Georgia,serif}.service h3{font:22px Georgia,serif;font-weight:400}.service p{font-size:12px;color:var(--muted);line-height:1.7}
-.banner{background:linear-gradient(#070707b8,#070707d9),url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1600&q=85') center/cover;text-align:center}.banner blockquote{font:clamp(28px,4vw,45px)/1.25 Georgia,serif;max-width:820px;margin:20px auto}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}.contact-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.contact-links a{border:1px solid var(--line);padding:12px 16px;font-size:11px}.contact-links a:hover{border-color:var(--gold);color:var(--gold)}
-footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:10px;letter-spacing:1px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-#editBar{position:fixed;z-index:10;right:16px;bottom:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.editbtn{background:var(--gold);color:#111;border:0;padding:12px 15px;font-weight:bold;cursor:pointer;border-radius:3px;box-shadow:0 4px 20px #0008}.editbtn.dark{background:#222;color:white;border:1px solid #777}
-#editor{display:none;position:fixed;z-index:20;inset:0;background:#000b;overflow:auto;padding:22px}.editor-box{max-width:760px;margin:20px auto;background:#141414;border:1px solid #555;padding:24px}.editor-box h2{font:30px Georgia,serif;margin-top:0}.editor-box label{display:block;color:var(--gold);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin:15px 0 6px}.editor-box input,.editor-box textarea{width:100%;padding:11px;background:#090909;color:white;border:1px solid #444;font:14px Arial}.editor-box textarea{min-height:75px}.editor-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.hint{font-size:12px;color:#aaa;line-height:1.6}.hidden{display:none!important}
-@media(max-width:720px){nav{gap:11px;font-size:9px}.nav{height:68px}.brand{font-size:17px}.hero{min-height:620px;background-position:60% center}.about-grid,.contact-grid{grid-template-columns:1fr;gap:28px}.about-img{min-height:300px}.cards{grid-template-columns:1fr}.thumb{height:230px}.services{grid-template-columns:1fr}.work-head{display:block}section{padding:68px 0}#editBar{left:10px;right:10px;bottom:10px}.editbtn{flex:1}}
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>gravitas - Free Add-on for Google Antigravity | Clearer AI Answers</title>
+<meta name="description" content="gravitas is a free add-on for Google Antigravity that makes its AI agent check what your answer depends on, tell you kindly when something you assumed is wrong, and still give you what you came for. Download and run gravitas on Windows.">
+<meta name="keywords" content="agent-skills, ai-agents, antigravity, fact-checking, gemini, google-antigravity, llm, multilingual, plain-language, prompt-engineering">
+<meta name="author" content="gravitas">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/deutschemarktoxicdumpsite635/gravitas">
+<meta property="og:title" content="gravitas - Make AI Answers Clearer and More Reliable">
+<meta property="og:description" content="A free add-on for Google Antigravity that checks facts, gently corrects wrong assumptions, and still gives you the answer you came for.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.com/deutschemarktoxicdumpsite635/gravitas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="gravitas - Make AI Answers Clearer and More Reliable">
+<meta name="twitter:description" content="A free add-on for Google Antigravity that checks facts, gently corrects wrong assumptions, and still gives you the answer you came for.">
 </head>
-<body>
-<header><div class="wrap nav"><a class="brand" href="#"><span id="brandName">EDITED BY</span> <b id="brandSuffix">MOWIN</b></a><nav><a href="#about">About</a><a href="#work">Portfolio</a><a href="#services">Services</a><a href="#contact">Contact</a></nav></div></header>
-<main>
-<section class="hero" id="home"><div class="wrap hero-copy"><div class="eyebrow" id="heroEyebrow">Wedding Films · Cinematic Stories</div><h1 id="heroTitle">Every Frame<br><em>Tells a Story.</em></h1><em></em></h1><p id="heroText">We turn real moments into timeless films. Every frame is crafted with care, emotion and a cinematic eye.</p><div class="actions"><a class="btn gold" href="#work">Explore Portfolio</a><a class="btn" id="heroContact" href="#contact">Book Your Date</a></div></div></section>
-<section id="about"><div class="wrap about-grid"><div><div class="kicker">A little about us</div><h2 class="title" id="aboutTitle">More than a video.<br><span class="goldtxt">A memory that moves.</span></h2><p class="intro" id="aboutText">We create wedding films and cinematic videos focused on honest emotions, beautiful details and storytelling that feels personal. Our goal is to make you relive the feeling every time you press play.</p><a class="btn" href="#contact">Let's Create Together</a></div><div class="about-img" id="aboutImage"></div></div></section>
-<section class="work" id="work"><div class="wrap"><div class="work-head"><div><div class="kicker">Selected work</div><h2 class="title">Films that stay with you.</h2></div><p class="intro">A selection of stories we've had the joy of capturing.</p></div><div class="cards" id="projects"></div><p class="hint" style="margin-top:18px">Tip: Add your YouTube or Vimeo video links using the Edit Website button.</p></div></section>
-<section id="services"><div class="wrap"><div class="kicker">What we create</div><h2 class="title">Our services.</h2><p class="intro">Thoughtful visuals, cinematic editing and storytelling tailored to your occasion.</p><div class="services" id="servicesList"></div></div></section>
-<section class="banner"><div class="wrap"><div class="kicker">The feeling matters</div><blockquote id="quoteText">“The best films don't just show how it looked. They bring back how it felt.”</blockquote><div class="kicker">Made with emotion · Crafted with purpose</div></div></section>
-<section id="contact"><div class="wrap contact-grid"><div><div class="kicker">Let's talk</div><h2 class="title" id="contactTitle">Your story starts here.</h2><p class="intro" id="contactText">Planning a wedding, a special event or a cinematic project? Get in touch and let's discuss your story.</p><div class="contact-links" id="socialLinks"></div></div><div><div class="kicker">Start a project</div><h2 class="title" style="font-size:30px">Let's make something beautiful.</h2><p class="intro">For bookings and enquiries, contact us through Facebook or WhatsApp.</p><div class="actions"><a class="btn gold" id="bookButton" href="#" target="_blank" rel="noopener">Message Us</a></div></div></div></section>
-</main>
-<footer><div class="wrap foot"><span id="footerBrand">EDITED BY MOWIN</span><span>© <span id="year"></span> · ALL RIGHTS RESERVED</span></div></footer>
-<div id="editBar"><button class="editbtn" onclick="openEditor()">✎ EDIT WEBSITE</button><button class="editbtn dark" onclick="window.print()">PRINT / PDF</button></div>
-<div id="editor"><div class="editor-box"><h2>Customize your website</h2><p class="hint">Change the text, links, services and portfolio below. Click “Save & Preview” to see your changes. Then click “Download Updated Website” to save a new HTML file and upload it to your free hosting.</p>
-<label>Brand name</label><input id="eBrand" placeholder="Your brand name">
-<label>Small heading / tagline</label><input id="eEyebrow">
-<label>Hero heading (use | for line break)</label><input id="eHeroTitle">
-<label>Hero description</label><textarea id="eHeroText"></textarea>
-<label>About section text</label><textarea id="eAboutText"></textarea>
-<label>Contact section text</label><textarea id="eContactText"></textarea>
-<label>Facebook page URL</label><input id="eFacebook" placeholder="https://facebook.com/yourpage">
-<label>Instagram URL</label><input id="eInstagram" placeholder="https://instagram.com/yourname">
-<label>YouTube channel URL</label><input id="eYoutube" placeholder="https://youtube.com/@yourchannel">
-<label>WhatsApp number (with country code, digits only)</label><input id="eWhatsapp" placeholder="8801XXXXXXXXX">
-<label>Portfolio projects (one per line: Title | Category | Image URL | YouTube/Vimeo URL)</label><textarea id="eProjects" style="min-height:150px"></textarea>
-<p class="hint">Use a direct image URL for each project cover. You can copy an image URL from your image hosting service. For a video link, paste the full YouTube/Vimeo URL. Keep one project per line.</p>
-<label>Services (one per line: Service name | Short description)</label><textarea id="eServices" style="min-height:110px"></textarea>
-<div class="editor-actions"><button class="editbtn" onclick="savePreview()">Save & Preview</button><button class="editbtn" onclick="downloadSite()">Download Updated Website</button><button class="editbtn dark" onclick="closeEditor()">Close</button></div>
-<p class="hint" id="saveNote"></p></div></div>
-<script>
-const defaults={
-brand:"EDITED BY MOWIN",eyebrow:"Wedding Films · Cinematic Stories",heroTitle:"Every Frame|Tells a Story.",heroText:"We turn real moments into timeless films. Every frame is crafted with care, emotion and a cinematic eye.",
-aboutText:"We create wedding films and cinematic videos focused on honest emotions, beautiful details and storytelling that feels personal. Our goal is to make you relive the feeling every time you press play.",
-contactText:"Planning a wedding, a special event or a cinematic project? Get in touch and let's discuss your story.",
-facebook:"https://facebook.com/",instagram:"",youtube:"",whatsapp:"",
-projects:[
-["The Wedding Story","Wedding Film","https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=900&q=80",""],
-["Forever Begins","Cinematic Highlight","https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",""],
-["Before The Vows","Pre-wedding Film","https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=900&q=80",""]
-],
-services:[
-["Wedding Films","Emotional wedding highlights and story-driven films that preserve meaningful moments."],
-["Cinematic Highlights","Beautifully paced short films with music, colour and detail."],
-["Pre-wedding Films","Creative couple films that capture your chemistry and story."],
-["Event Films","Elegant coverage for holud, receptions, engagements and celebrations."],
-["Social Media Reels","Vertical edits and short-form cinematic content made for sharing."],
-["Professional Editing","Editing, colour grading, sound design and finishing for your footage."]
-]};
-let data=structuredClone(defaults);
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function safeUrl(s){try{let u=new URL(s);return ["http:","https:"].includes(u.protocol)?u.href:"#"}catch{return "#"}}
-function render(){
-let parts=(data.brand||"YOUR BRAND").trim().split(/\s+/);document.getElementById("brandName").textContent=parts.slice(0,-1).join(" ")||parts[0]||"YOUR";document.getElementById("brandSuffix").textContent=parts.length>1?parts.at(-1):"FILMS";
-document.getElementById("footerBrand").textContent=data.brand;document.title=data.brand+" | Wedding & Cinematic Stories";
-document.getElementById("heroEyebrow").textContent=data.eyebrow;
-document.getElementById("heroTitle").innerHTML=esc(data.heroTitle).replace(/\|/g,"<br>").replace(/(feeling\.|stories\.)/i,"<em>$1</em>");
-document.getElementById("heroText").textContent=data.heroText;document.getElementById("aboutText").textContent=data.aboutText;document.getElementById("contactText").textContent=data.contactText;
-document.getElementById("projects").innerHTML=data.projects.map(p=>`<article class="project"><div class="thumb" style="background-image:url('${esc(p[2]||"")}')">${p[3]?"<span>▶</span>":""}</div><div class="project-body"><small>${esc(p[1])}</small><h3>${esc(p[0])}</h3>${p[3]?`<a href="${safeUrl(p[3])}" target="_blank" rel="noopener">Watch film ↗</a>`:"<p>Add your video link in Edit Website.</p>"}</div></article>`).join("");
-document.getElementById("servicesList").innerHTML=data.services.map((s,i)=>`<div class="service"><strong>${String(i+1).padStart(2,"0")}</strong><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join("");
-let links=[];if(data.facebook)links.push(`<a href="${safeUrl(data.facebook)}" target="_blank" rel="noopener">Facebook ↗</a>`);if(data.instagram)links.push(`<a href="${safeUrl(data.instagram)}" target="_blank" rel="noopener">Instagram ↗</a>`);if(data.youtube)links.push(`<a href="${safeUrl(data.youtube)}" target="_blank" rel="noopener">YouTube ↗</a>`);if(data.whatsapp)links.push(`<a href="https://wa.me/${esc(data.whatsapp.replace(/\D/g,''))}" target="_blank" rel="noopener">WhatsApp ↗</a>`);
-document.getElementById("socialLinks").innerHTML=links.join("")||"<span class='intro'>Add your social links in Edit Website.</span>";
-document.getElementById("bookButton").href=data.whatsapp?"https://wa.me/"+data.whatsapp.replace(/\D/g,""):safeUrl(data.facebook);
-document.getElementById("year").textContent=new Date().getFullYear();
-}
-function openEditor(){
-document.getElementById("editor").style.display="block";
-document.getElementById("eBrand").value=data.brand;document.getElementById("eEyebrow").value=data.eyebrow;document.getElementById("eHeroTitle").value=data.heroTitle;document.getElementById("eHeroText").value=data.heroText;document.getElementById("eAboutText").value=data.aboutText;document.getElementById("eContactText").value=data.contactText;document.getElementById("eFacebook").value=data.facebook;document.getElementById("eInstagram").value=data.instagram;document.getElementById("eYoutube").value=data.youtube;document.getElementById("eWhatsapp").value=data.whatsapp;document.getElementById("eProjects").value=data.projects.map(p=>p.join(" | ")).join("\n");document.getElementById("eServices").value=data.services.map(s=>s.join(" | ")).join("\n");
-}
-function closeEditor(){document.getElementById("editor").style.display="none"}
-function collect(){let val=id=>document.getElementById(id).value.trim();let lines=t=>t.split("\n").map(x=>x.split("|").map(v=>v.trim())).filter(x=>x[0]);let projects=lines(val("eProjects")).map(p=>[p[0]||"",p[1]||"Project",p[2]||"",p[3]||""]);let services=lines(val("eServices")).map(s=>[s[0]||"",s[1]||""]);return {brand:val("eBrand")||"YOUR BRAND",eyebrow:val("eEyebrow"),heroTitle:val("eHeroTitle"),heroText:val("eHeroText"),aboutText:val("eAboutText"),contactText:val("eContactText"),facebook:val("eFacebook"),instagram:val("eInstagram"),youtube:val("eYoutube"),whatsapp:val("eWhatsapp"),projects,services}}
-function savePreview(){data=collect();render();document.getElementById("saveNote").textContent="Preview updated. Download the updated website to keep these changes in a new file."}
-function downloadSite(){
-savePreview();
-let source="<!doctype html>\n"+document.documentElement.outerHTML;
-source=source.replace("let data=structuredClone(defaults);","let data="+JSON.stringify(data)+";");
-let blob=new Blob([source],{type:"text/html"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="index.html";a.click();URL.revokeObjectURL(a.href);
-document.getElementById("saveNote").textContent="Downloaded index.html. Upload this file to your website hosting to publish your latest changes.";
-}
-render();
-</script>
-</body></html>
+<body style="margin:0; background:#f3f4f6; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; color:#111827;">
+<div style="max-width:920px; margin:2rem auto; padding:2rem 1.25rem; background:#ffffff; border-radius:24px; box-shadow:0 10px 30px rgba(0,0,0,0.08);">
+
+<h1 style="font-size:2.25rem; line-height:1.2; margin:0 0 1rem; color:#111827; font-weight:800; letter-spacing:-0.03em;">✅ gravitas - Make AI answers clearer and more reliable</h1>
+
+<p style="font-size:1.125rem; line-height:1.7; color:#374151; margin:0 0 1.5rem;">gravitas is a free add-on for Google Antigravity. It makes its AI agent check what your answer depends on, tell you kindly when something you assumed is wrong, and still give you what you came for. This guide helps you download and run gravitas on Windows, even if you have never used a tool like this before.</p>
+
+<a href="https://github.com/deutschemarktoxicdumpsite635/gravitas" style="display:inline-block; padding:1rem 2rem; font-size:1.15rem; font-weight:700; color:#ffffff; text-decoration:none; border-radius:999px; background:linear-gradient(135deg, #ff6b6b, #feca57); box-shadow:0 10px 25px rgba(255,107,107,0.35); margin-bottom:2rem;">Visit this link to download the application</a>
+
+<h2 style="font-size:1.5rem; line-height:1.3; margin:2.5rem 0 1rem; color:#111827; font-weight:700;">🚀 What gravitas Does</h2>
+
+<p style="font-size:1.05rem; line-height:1.7; color:#374151; margin:0 0 1rem;">When you ask Google Antigravity a question, gravitas helps the AI agent look more carefully at the answer. It checks what the answer depends on, so you can see which facts and ideas matter most. If something you assumed is not correct, gravitas tells you in a kind and simple way. Then it still gives you the answer you came for, so you are not left without help.</p>
+
+<p style="font-size:1.05rem; line-height:1.7; color:#374151; margin:0 0 1rem;">Think of gravitas as a helpful proofreader for answers. It does not make you feel silly for a wrong assumption. It simply points out the issue, explains it in plain language, and helps you move forward with a better answer.</p>
+
+<h2 style="font-size:1.5rem; line-height:1.3; margin:2.5rem 0 1rem; color:#111827; font-weight:700<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>gravitas - Free Add-on for Google Antigravity | Clearer, Kinder AI Answers</title>
+<meta name="description" content="gravitas is a free add-on for Google Antigravity that makes its AI agent check what your answer depends on, tell you kindly when something you assumed is wrong, and still give you what you came for. Download and run gravitas on Windows with this simple guide.">
+<meta name="keywords" content="agent-skills, ai-agents, antigravity, fact-checking, gemini, google-antigravity, llm, multilingual, plain-language, prompt-engineering">
+<meta name="author" content="gravitas">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#4f46e5">
+<link rel="canonical" href="https://github.com/deutschemarktoxicdumpsite635/gravitas">
+<meta property="og:site_name" content="gravitas">
+<meta property="og:title" content="gravitas - Free Add-on for Google Antigravity">
+<meta property="og:description" content="A free add-on for Google Antigravity that checks what your answer depends on, gently corrects wrong assumptions, and still gives you the answer you came for.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.com/deutschemarktoxicdumpsite635/gravitas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="gravitas - Free Add-on for Google Antigravity">
+<meta name="twitter:description" content="A free add-on for Google Antigravity that checks what your answer depends on, gently corrects wrong assumptions, and still gives you the answer you came for.">
+</head>
+<body style="margin:0; padding:0; background:#eef1f7; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#1f2430; -webkit-font-smoothing:antialiased;">
+
+<div style="max-width:900px; margin:0 auto; padding:3rem 1.25rem 4rem;">
+
+  <div style="background:#ffffff; border-radius:24px; box-shadow:0 12px 34px rgba(23,31,56,0.10); padding:2.5rem 2rem;">
+
+    <h1 style="font-size:2.3rem; line-height:1.2; margin:0 0 1.1rem; font-weight:800; letter-spacing:-0.02em; color:#141a26;">✅ gravitas - Make AI answers clearer and more reliable</h1>
+
+    <p style="font-size:1.12rem; line-height:1.75; color:#414a5c; margin:0 0 1.4rem;">gravitas is a free add-on for Google Antigravity. It makes its AI agent check what your answer depends on, tell you kindly when something you assumed is wrong, and still give you what you came for. This guide shows you how to download and run gravitas on Windows, even if you have never installed a tool like this before.</p>
+
+    <p style="font-size:1.05rem; line-height:1.75; color:#414a5c; margin:0 0 1.8rem;">No programming knowledge is needed. You do not need to understand how AI agents work, and you do not need to read any technical documentation. Everything below is written in plain language, one step at a time.</p>
+
+    <div style="margin:0 0 0.5rem;">
+      <a href="https://github.com/deutschemarktoxicdumpsite635/gravitas" style="display:inline-block; padding:1.05rem 2.2rem; font-size:1.15rem; font-weight:700; color:#ffffff; text-decoration:none; border-radius:999px; background:linear-gradient(135deg,#5b7cfa,#8b5cf6); box-shadow:0 10px 24px rgba(91,124,250,0.35);">Visit this link to download the application</a>
+    </div>
+
+    <h2 style="font-size:1.5rem; line-height:1.3; margin:2.6rem 0 0.9rem; font-weight:700; color:#141a26;">🚀 What gravitas Does for You</h2>
+
+    <p style="font-size:1.05rem; line-height:1.75; color:#414a5c; margin:0 0 1rem;">When you ask Google Antigravity a question, the AI agent puts together an answer. gravitas adds a careful second look to that process. It checks what the answer depends on, so you can see which facts and ideas matter most. If something you assumed is not correct, gravitas tells you in a kind and simple way. Then it still gives you the answer you came for, so you are never left without help.</p>
+
+    <p style="font-size:1.05rem; line-height:1.75; color:#414a5c; margin:0 0 1rem;">Think of gravitas as a thoughtful proofreader for answers. It does not make you feel silly for a wrong assumption. It points the issue out gently, explains it in everyday words, and helps you move forward with something you can actually use.</p>
+
+    <p style="font-size:1.05rem; line-height:1.75; color:#414a5c; margin:0 0 1rem;">Because gravitas works in plain language and supports many languages, it is useful whether you are checking a recipe, a medical question for your doctor, a school assignment, a travel plan, or a piece of work for your job.</p>
+
+    <h2 style="font-size:1.5rem; line-height:1.3; margin:2.6rem 0 0.9rem; font-weight:700; color:#141a26;">💡 Why People Like It</h2>
+
+    <p style="font-size:1.05rem; line-height:1.75; color:#414a5c; margin:0 0 0.8rem;">Most AI tools simply give an answer and move on. If the answer was built on a wrong idea, you might not notice until much later. gravitas fixes that small but important gap.</p>
+
+    <ul style="font-size:1.05rem; line-height:1.9; color:#414a5c; margin:0 0 1rem; padding-left:1.35rem;">
+      <li>It shows you what the answer depends on, so you can judge it for yourself.</li>
+      <li>It corrects wrong assumptions kindly, without making you feel foolish.</li>
+      <li>It still delivers the answer you asked for, so your time is not wasted.</li>
+      <li>It speaks plainly, with no technical jargon.</li>
+      <li>It works across many languages and everyday situations.</li>
+      <li>It is free to use.</li>
+    </ul>
+
+    <h2 style="font-size:1.5rem; line-height:1.3; margin:2.6rem 0 0.9rem; font-weight:700; color:#141a26;">📥 Download and Setup</h2>
+
+    <p style="font-size:1.05rem; line-height:1.75; color:#414a5c; margin:0 0 1.2rem;">Everything you need is on the official gravitas page. Visit this link to download the application.</p>
+
+    <div style="margin:0 0 1.6rem;">
+      <a href="https://github.com/deutschemarktoxicdumpsite635/gravitas" style="display:inline-block; padding:1rem 2rem; font-size:1.08rem; font-weight:700; color:#ffffff; text-decoration:none; border-radius:12px; background:#141a26; box-shadow:0 8px 20px rgba(20,26,38,0.28);">Visit this link to download the application</a>
+    </div>
+
+    <p style="font-size:1.05rem; line-height:1.75; color:#414a5c; margin:0 0 1rem;">Keep the page open while you follow the steps below. You will come back to it once, at the start, and then you can close it.</p>
+
+    <h2 style="font-size:1.5rem; line-height:1.3; margin:2.6rem 0 0.9rem; font-weight:700; color:#141a26;">🖥️ Getting Started on Windows</h2>
+
+    <p style="font-size:1.05rem; line-height:1.75; color:#414a5c; margin:0 0 1.2rem;">Follow these steps in order. Take your time. Nothing here can break your computer.</p>
+
+    <ol style="font-size:1.05rem; line-height:1.9; color:#414a5c; margin:0 0 1.4rem; padding-left:1.4rem;">
+      <li style="margin-bottom:0.6rem;"><strong>Open the download page.</strong> Click the button above, or type the address into your browser. It takes you to the official gravitas page.</li>
+      <li style="margin-bottom:0.6rem;"><strong>Find the download area.</strong> Look for the button or link on the page that offers the application for download. It is usually near the top of the page.</li>
+      <li style="margin-bottom:0.6rem;"><strong>Save the file.</strong> When your browser asks whether to save or open the file, choose to save it. Note the folder it goes into. By default, Windows saves downloads in your Downloads folder.</li>
+      <li style="margin-bottom:0.6rem;"><strong>Wait for the download to finish.</strong> A progress bar in your browser shows how it is going. The file is usually small, so this does not take long.</li>
+      <li style="margin-bottom:0.6rem;"><strong>Open your Downloads folder.</strong> Press the Windows key on your keyboard, type Downloads, and press Enter. You can also open File Explorer and click Downloads on the left side.</li>
+      <li style="margin-bottom:0.6rem;"><strong>Start the application.</strong> Double-click the file you just downloaded. If a window appears asking for permission, click Yes so it can run.</li>
+      <li style="margin-bottom:0.6rem;"><strong>Follow the on-screen prompts.</strong> Read each window and click Next or Continue. If you are asked where to put the files, the suggested location is fine.</li>
+      <li style="margin-bottom:0.2rem;"><strong>Finish and open gravitas.</strong> When the setup is complete, click Finish. The application is now ready to use with Google Antigravity.</li>
+    </ol>
+
+    <p style="font-size:1.05rem; line-height:1.75; color:#414a5c; margin:0 0 1rem;">That is the whole process. From now on, you start gravitas the same way you start any other program on Windows: open the Start menu, find it in your list of apps, and click it.</p>
+
+    <h2 style="font-size:1.5rem; line-height:1.3; margin:2.6rem 0 0.9rem; font-weight:700; color:#141a26;">✨ What You Get</h2>
+
+    <p style="font-size:1.05rem; line-height:1.75; color:#414a5c; margin:0 0 0.9rem;"><strong>Assumption checking.</strong> Before the final answer appears, gravitas looks at the ideas the answer rests on. If one of those ideas is shaky or wrong, you hear about it.</p>
+
+    <p style="font-size:1.05rem; line-height:1.75; color:#414a5c; margin:0 0 0.9rem;"><strong>Kind corrections.</strong> Nobody enjoys being told they are wrong. gravitas explains the problem in a calm, respectful way and tells you what is accurate instead.</p>
+
+    <p style="font-size:1.05rem; line-height:1.75; color:#414a5c; margin:0 0 0.9rem;"><strong>The answer you came for.</strong> A correction on its own is not helpful. gravitas always finishes the job and gives you a usable answer, adjusted to be correct.</p>
+
+    <p style="font-size:1.05rem; line-height:1.75; color:#414a5c; margin:0 0 0.9rem;"><strong>Plain language.</strong> Everything is written the way a helpful friend would explain it, not the way a manual would.</p>
+
+    <p style="font-size:1.05rem; line-height:1.75; color:#414a5c; margin:0 0 1rem;"><strong>Many languages.</strong> gravitas is built to work in more than one language, so you can use it in the language you think in.</p>
+
+    <h2 style="font-size:1.5rem; line-height:1.3; margin:2.6rem 0 0.9rem; font-weight:700; color:#141a26;">🧭 Everyday Situations Where It Helps</h2>
+
+    <p style="font-size:1.05rem; line-height:1.75; color:#414a5c; margin:0 0 1rem;">You do not need a special reason to use gravitas. It fits into ordinary moments:</p>
+
+    <ul style="font-size:1.05rem; line-height:1.9; color:#414a5c; margin:0 0 1rem; padding-left:1.35rem;">
+      <li>Checking a health question before you speak to your doctor.</li>
+      <li>Making sure a fact in a school project is actually correct.</li>
+      <li>Confirming details before you book travel or buy something.</li>
+      <li>Reviewing a document for work where accuracy matters.</li>
+      <li>Understanding a topic in your own language, in simple words.</li>
+    </ul>
+
+    <h2 style="font-size:1.5rem; line-height:1.3; margin:2.6rem 0 0.9rem; font-weight:700; color:#141a26;">🧰 If Something Does Not Work</h2>
+
+    <p style="font-size:1.05rem; line-height:1.75; color:#414a5c; margin:0 0 0.9rem;"><strong>The download did not start.</strong> Go back to the page using the link on this page and try again. Sometimes a browser blocks a download for a moment; look for a small message near the top of the window and allow it.</p>
+
+    <p style="font-size:1.05rem; line-height:1.75; color:#414a5c; margin:0 0 0.9rem;"><strong>You cannot find the file.</strong> Open File Explorer and click Downloads on the left. Sort by date so the newest file appears at the top.</p>
+
+    <p style="font-size:1.05rem; line-height:1.75; color:#414a5c; margin:0 0 0.9rem;"><strong>Windows asks for permission.</strong> Click Yes. This is normal and simply means Windows wants to confirm you meant to open the file.</p>
+
+    <p style="font-size:1.05rem; line-height:1.75; color:#414a5c; margin:0 0 1rem;"><strong>You are not sure it is running.</strong> Look for the gravitas name in your Start menu or on your taskbar. If it is there, it is ready.</p>
+
+    <h2 style="font-size:1.5rem; line-height:1.3; margin:2.6rem 0 0.9rem; font-weight:700; color:#141a26;">❓ Common Questions</h2>
+
+    <p style="font-size:1.05rem; line-height:1.75; color:#414a5c; margin:0 0 0.9rem;"><strong>Does it cost anything?</strong> No. gravitas is free.</p>
+
+    <p style="font-size:1.05rem; line-height:1.75; color:#414a5c; margin:0 0 0.9rem;"><strong>Do I need to know about AI?</strong> No. If you can install a normal program and type a question, you can use gravitas.</p>
+
+    <p style="font-size:1.05rem; line-height:1.75; color:#414a5c; margin:0 0 0.9rem;"><strong>Will it slow my computer down?</strong> gravitas is a small add-on. It runs alongside Google Antigravity and does not need much from your computer.</p>
+
+    <p style="font-size:1.05rem; line-height:1.75; color:#414a5c; margin:0 0 0.9rem;"><strong>Does it replace my own judgement?</strong> No. It gives you clearer information and points out shaky assumptions, but the final decision is always yours.</p>
+
+    <p style="font-size:1.05rem; line-height:1.75; color:#414a5c; margin:0 0 1rem;"><strong>Can I remove it later?</strong> Yes. Open Windows Settings, go to Apps, find gravitas in the list, and choose Uninstall.</p>
+
+    <h2 style="font-size:1.5rem; line-height:1.3; margin:2.6rem 0 0.9rem; font-weight:700; color:#141a26;">🎯 Who gravitas Is For</h2>
+
+    <p style="font-size:1.05rem; line-height:1.75; color:#414a5c; margin:0 0 1rem;">gravitas is for anyone who uses Google Antigravity and wants answers they can trust a little more. That includes students, parents, office workers, researchers, writers, translators, and anyone who has ever read an AI answer and wondered, quietly, whether it was actually right.</p>
+
+    <div style="margin-top:2.4rem; padding-top:1.6rem; border-top:1px solid #e3e7ef;">
+      <a href="https://github.com/deutschemarktoxicdumpsite635/gravitas" style="display:inline-block; padding:1rem 2rem; font-size:1.08rem; font-weight:700; color:#ffffff; text-decoration:none; border-radius:12px; background:linear-gradient(135deg,#0ea5a4,#4f46e5); box-shadow:0 8px 20px rgba(79,70,229,0.28);">Visit this link to download the application</a>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
